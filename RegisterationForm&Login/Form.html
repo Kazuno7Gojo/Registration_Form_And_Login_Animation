@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registration Form</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh; 
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 750px;
+    }
+
+    h2 { margin-bottom: 25px; color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    
+    td { padding: 10px; vertical-align: top; }
+
+    /* by targeting specific types it help avoid breaking radio buttons */
+    input, 
+    input[type="email"], 
+    input[type="password"], 
+    select, 
+    textarea {
+      padding: 10px;
+      width: 100%; 
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-top: 5px;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    label { font-weight: bold; font-size: 14px; color: #555; }
+
+    .button-row { padding-top: 30px !important; }
+
+    button {
+      padding: 12px 35px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .register { background: #007bff; color: white; }
+    .clear { background: #dc3545; color: white; margin-left: 10px; }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Registration Form</h2>
+
+  <form id="regForm" action="ReLiLo.php" method="POST">
+    <table border="0">
+       <!-- first row for personnal info -->
+      <tr>
+        <td width="33%">
+          <label>First Name</label><br>
+          <input type="text" name="fname" required>
+        </td>
+        <td width="33%">
+          <label>Last Name</label><br>
+          <input type="text" name="lname" required>
+        </td>
+        <td width="33%">
+          <label>Department</label><br>
+          <select name="department">
+            <option>Software Engineering</option>
+            <option>Computer Science</option>
+            <option>Communication and Networking Engineering</option>
+            <option>Power and Control</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- second row for feilds like Gmail, Username, Password -->
+      <tr>
+        <td>
+          <label>Gmail</label><br>
+          <input type="email" name="email" placeholder="example@gmail.com" required>
+        </td>
+        <td>
+          <label>Username</label><br>
+          <input type="text" name="username" required>
+        </td>
+        <td>
+          <label>Password</label><br>
+          <input type="password" name="password" required>
+        </td>
+      </tr>
+
+       <!-- third row for selection part -->
+      <tr>
+        <td>
+          <label>Gender</label><br>
+          <div style="margin-top:10px;">
+            <input type="radio" name="gender" value="Male" required> Male<br>
+            <input type="radio" name="gender" value="Female"> Female<br>
+            <input type="radio" name="gender" value="Other"> Other
+          </div>
+        </td>
+        <td>
+          <label>Hobbies</label><br>
+          <div style="margin-top:10px;">
+            <input type="checkbox" name="hobbies[]" value="Reading"> Reading<br>
+            <input type="checkbox" name="hobbies[]" value="Sports"> Sports<br>
+            <input type="checkbox" name="hobbies[]" value="Music"> Music<br>
+            <input type="checkbox" name="hobbies[]" value="Travel"> Travel
+          </div>
+        </td>
+        <td>
+          <label>Notes</label><br>
+          <textarea name="notes" rows="4"></textarea>
+        </td>
+      </tr>
+
+      <!-- fourth row for button -->
+      <tr>
+        <td colspan="3" align="center" class="button-row">
+          <button type="submit" name="register" class="register">Register</button>
+          <button type="reset" class="clear">Clear</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>
+
+</body>
+</html>
